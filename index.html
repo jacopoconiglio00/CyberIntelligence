@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL // Cyber Threat Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <header>
+        <div class="logo">SENTINEL<span>.v1</span></div>
+        <nav>
+            <div class="status-item">
+                <span class="dot pulse-red"></span> GLOBAL THREAT LEVEL: <strong id="threat-level">ELEVATED</strong>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <div class="nav-group">
+                <button class="nav-btn active">OVERVIEW</button>
+                <button class="nav-btn">CVE MONITOR</button>
+                <button class="nav-btn">IP ANALYZER</button>
+                <button class="nav-btn">LEAK CHECK</button>
+            </div>
+            <div class="system-stats">
+                <p>NODE: 127.0.0.1</p>
+                <p>UPTIME: 142h 12m</p>
+                <canvas id="mini-graph"></canvas>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <div class="grid">
+                <div class="card wide">
+                    <div class="card-header">
+                        <h3>LIVE VULNERABILITY FEED (NVD)</h3>
+                        <span class="tag">REAL-TIME</span>
+                    </div>
+                    <div id="cve-container" class="scroll-area">
+                        <div class="loading">Inizializzazione feed cifrato...</div>
+                    </div>
+                </div>
+
+                <div class="card terminal">
+                    <div class="card-header">SYSTEM LOGS</div>
+                    <div id="terminal-output" class="terminal-body"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">ACTIVE INCIDENTS</div>
+                    <div class="threat-list" id="incident-list">
+                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
