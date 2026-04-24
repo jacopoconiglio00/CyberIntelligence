@@ -1,0 +1,123 @@
+:root {
+    --bg: #030508;
+    --card-bg: rgba(13, 17, 23, 0.8);
+    --accent: #00ff9d;
+    --warning: #ff3e3e;
+    --text: #e6edf3;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Effetto Scanline tipo vecchio monitor */
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 255, 157, 0.03) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+    0% { bottom: 100%; }
+    100% { bottom: -100%; }
+}
+
+header {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-weight: 800;
+    letter-spacing: 4px;
+    font-size: 24px;
+}
+
+.logo span { color: var(--accent); }
+
+.dashboard {
+    display: flex;
+    height: calc(100vh - 80px);
+}
+
+.sidebar {
+    width: 260px;
+    border-right: 1px solid var(--border);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.nav-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn.active, .nav-btn:hover {
+    background: var(--accent);
+    color: black;
+    font-weight: bold;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.wide { grid-column: span 2; }
+
+.terminal {
+    background: #000;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    height: 300px;
+}
+
+.scroll-area {
+    height: 250px;
+    overflow-y: auto;
+}
+
+.cve-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cve-id { color: var(--warning); font-weight: bold; }
